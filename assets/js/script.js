@@ -1,3 +1,23 @@
+// N3 Stay - menu mobile (hamburger)
+document.addEventListener('DOMContentLoaded', function () {
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('main-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('nav-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.innerHTML = open ? '&times;' : '&#9776;';
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('nav-open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.innerHTML = '&#9776;';
+      }
+    });
+  }
+});
+
 // N3 Stay - validasi ringan tanggal
 document.addEventListener('DOMContentLoaded', function () {
   var ci = document.querySelector('input[name="check_in"]');

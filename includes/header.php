@@ -15,7 +15,8 @@
 <header class="topbar">
   <div class="container topbar-inner">
     <a class="logo" href="<?= e(BASE_URL) ?>/index.php"><span class="logo-mark">N</span><span>N3 Stay</span></a>
-    <nav>
+    <button class="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+    <nav id="main-nav">
       <a href="<?= e(BASE_URL) ?>/index.php">Home</a>
       <a href="<?= e(BASE_URL) ?>/index.php#kamar">Kamar</a>
       <a href="<?= e(BASE_URL) ?>/index.php#kenapa-kami">Kenapa Kami</a>

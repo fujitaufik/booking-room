@@ -23,6 +23,9 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+.menu-btn { display: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
 body {
   margin: 0;
   font-family: "Inter", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -203,15 +206,70 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(225,29,46,.2
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 860px) {
-  .search-box { grid-template-columns: 1fr; border-radius: 20px; padding: 18px; }
-  .search-box .field { border-right: none; border-bottom: 1px solid var(--line); padding: 0 0 12px; }
-  .detail, .booking-layout, .featured, .footer-grid { grid-template-columns: 1fr; }
-  .featured-media { min-height: 240px; }
+  .container { padding: 0 16px; }
+  body { font-size: 15px; }
+  input, select, textarea { font-size: 16px; /* cegah zoom otomatis di iOS */ }
+  .btn, .btn-lg, .btn-search { min-height: 48px; }
+
+  /* Header + menu hamburger */
+  .topbar-inner { min-height: 60px; flex-wrap: nowrap; }
+  .logo { font-size: 20px; }
+  .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; border: none; border-radius: 12px; background: rgba(255,255,255,.14); color: #fff; font-size: 24px; cursor: pointer; margin-left: auto; }
+  .topbar nav { display: none; }
+  .topbar nav.nav-open { display: flex; flex-direction: column; align-items: stretch; position: absolute; top: 60px; left: 0; right: 0; background: #7f0d18; padding: 10px 16px 16px; box-shadow: 0 18px 30px rgba(0,0,0,.3); }
+  .topbar nav.nav-open a { padding: 13px 12px; border-radius: 12px; font-size: 16px; }
+  .topbar nav.nav-open a.nav-cta { margin: 6px 0 0; text-align: center; }
+
+  /* Hero + pencarian */
+  .hero { margin: 0 -16px; padding: 44px 16px 76px; }
+  .hero h1 { font-size: 32px; }
+  .hero p.lead { font-size: 16px; }
+  .eyebrow { font-size: 11px; letter-spacing: .14em; }
+  .duration-pills span { padding: 7px 14px; font-size: 13px; }
+  .search-wrap { margin: -48px auto 0; }
+  .search-box { grid-template-columns: 1fr; border-radius: 20px; padding: 18px; gap: 0; }
+  .search-box .field { border-right: none; border-bottom: 1px solid var(--line); padding: 0 0 12px; margin-bottom: 12px; }
+  .search-box input, .search-box select { padding: 8px 0; }
+  .btn-search { width: 100%; }
+  .hero-trust { gap: 10px 18px; font-size: 13px; }
+
+  /* Bagian & kartu */
+  .section { margin: 40px 0; }
+  .section-head h2, .section-head-row h2 { font-size: 26px; }
+  .grid { grid-template-columns: 1fr; gap: 18px; }
+  .card-media img { height: 190px; }
+  .card-footer { flex-wrap: wrap; }
+  .card-footer .btn { flex: 1; }
+  .explore-card { flex-basis: 150px; }
+  .explore-card img { height: 100px; }
+  .featured-media { min-height: 230px; }
+  .featured-body { padding: 20px; }
+  .featured-body h3 { font-size: 24px; }
+  .featured-body .price-big { font-size: 26px; }
+  .advantage { padding: 26px 18px; border-radius: 20px; }
+  .advantage-grid, .features, .steps { grid-template-columns: 1fr; }
+  .cta-band { flex-direction: column; text-align: center; padding: 32px 20px; }
+  .cta-actions { width: 100%; }
+  .cta-actions .btn { flex: 1; }
+
+  /* Detail / booking / admin */
+  .detail, .booking-layout, .footer-grid { grid-template-columns: 1fr; }
+  .detail { padding: 16px; gap: 18px; }
+  .detail-img { max-height: 260px; }
+  .form-card { padding: 18px; }
   .row2 { grid-template-columns: 1fr; }
-  .hero { padding: 48px 20px 84px; }
-  .hero h1 { font-size: 36px; }
   .summary { position: static; }
-  .table { display: block; overflow-x: auto; }
-  .topbar nav a:not(.nav-cta) { display: none; }
-  .cta-band { flex-direction: column; text-align: center; }
+  .table { display: block; overflow-x: auto; font-size: 14px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .help-fab { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 11px 14px; font-size: 13px; }
+  .footer { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 29px; }
+  .hero { padding: 36px 16px 68px; }
+  .card-footer { flex-direction: column; align-items: stretch; }
+  .card-footer .btn { width: 100%; }
+  .stats { grid-template-columns: 1fr; }
+  .success-box, .form-card { padding: 18px 16px; }
 }
